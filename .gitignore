@@ -23,3 +23,9 @@ cmake-build-*/
 .vs
 *.user
 .cache/
+
+/ClientData/
+/客户端提取报告/
+/maps/
+/vmaps/
+/mmaps/

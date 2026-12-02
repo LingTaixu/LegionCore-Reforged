@@ -232,7 +232,7 @@ public:
 
             WorldPackets::Spells::PlayOrphanSpellVisual pkt;
             pkt.SourceLocation = src;
-            pkt.SourceRotation = { 0.0f, 0.0f, 0.0f };
+            pkt.SourceRotation = Position{};
             pkt.TargetLocation = dst;
             pkt.SpellVisualID = beamVisualId;
             pkt.TravelSpeed = speed;
