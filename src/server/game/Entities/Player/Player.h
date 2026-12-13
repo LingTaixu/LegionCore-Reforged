@@ -2438,6 +2438,7 @@ class TC_GAME_API Player : public Unit, public GridObject<Player>
 
         ActionButton* AddActionButton(uint8 button, uint64 action, uint8 type);
         void RemoveActionButton(uint8 button);
+        void PlaceKnownSpellsOnActionBar(bool dropUnknownSpells);
         ActionButton const* GetActionButton(uint8 button);
         void SendInitialActionButtons() { SendActionButtons(0); }
         void SendActionButtons(uint32 state);
@@ -3055,9 +3056,12 @@ class TC_GAME_API Player : public Unit, public GridObject<Player>
         typedef std::unordered_map< uint32 /*mapId*/, InstancePlayerBind > BoundInstancesMap;
 
         void UpdateHomebindTime(uint32 time);
+        void TeleportOutOfInvalidInstance();
 
         uint32 m_HomebindTimer;
         bool m_InstanceValid;
+        // the entry point was recorded on the way into the instance the player is in, not on an older trip
+        bool m_instanceEntryPointKnown;
         // permanent binds and solo binds by difficulty
         BoundInstancesMap m_boundInstances[MAX_BOUND];
         // leaf lock, nothing is called out under it: m_boundInstances
@@ -3218,6 +3222,7 @@ class TC_GAME_API Player : public Unit, public GridObject<Player>
 
         uint32 SelectArfiactSpellForSpec(uint32 specID);
         void SendDisplayPlayerChoice(ObjectGuid sender, int32 choiceId);
+        bool IsLockedChoiceResponse(int32 choiceId, uint32 responseId);
         uint32 GetOpenPlayerChoice() const { return m_openPlayerChoiceId; }
         void ClearOpenPlayerChoice() { m_openPlayerChoiceId = 0; }
 
